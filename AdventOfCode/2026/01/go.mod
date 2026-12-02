@@ -1,3 +1,3 @@
-module github.com/leitljaroslav/learning/aoc2026/01
+module github.com/leitljaroslav/junkyard/AdventOfCode/2026/01
 
 go 1.27.1
