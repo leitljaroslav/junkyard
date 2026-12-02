@@ -20,7 +20,7 @@ func CalculateDistance(program []byte, waypoints string) int {
 	fmt.Printf("Program: %q\nWaypoints: %q\n", program, waypoints)
 	total := 0
 	pos := 0
-	for _, b := range []byte(program) {
+	for _, b := range program {
 		dist := DistanceToNextWaypoint(b, pos, waypoints)
 		if dist == -1 {
 			panic("Distance to next waypoint is -1")
@@ -54,4 +54,8 @@ func DistanceToNextWaypoint(waypoint byte, position int, waypoints string) int {
 			return -1
 		}
 	}
+}
+
+func RearrangeProgram(program []byte, waypoints string) ([]byte, int) {
+	return program, -1
 }
