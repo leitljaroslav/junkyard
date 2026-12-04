@@ -63,14 +63,14 @@ func TestRearrangeProgram(t *testing.T) {
 	}{
 		{program: "rybryb", expected: "rrbbyy", distance: 32, waypoints: sharedWaypoints},
 		{program: "vrvbvg", expected: "rvvvbg", distance: 33, waypoints: sharedWaypoints},
-		{program: "groovyyoyo", expected: "TODO", distance: 55, waypoints: sharedWaypoints},
-		{program: "roygbvroygbvroygbv", expected: "TODO", distance: 103, waypoints: sharedWaypoints},
+		{program: "groovyyoyo", expected: "rvgyyyoooo", distance: 55, waypoints: sharedWaypoints},
+		{program: "roygbvroygbvroygbv", expected: "rrrvvvbbbgggyyyooo", distance: 103, waypoints: sharedWaypoints},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.program, func(t *testing.T) {
 			prog, dist := RearrangeProgram([]byte(tt.program), sharedWaypoints)
-			if bytes.Equal([]byte(tt.expected), prog) || dist != tt.distance {
+			if !bytes.Equal([]byte(tt.expected), prog) || dist != tt.distance {
 				t.Errorf("Test fail! For input %q want %q/%d, got %q/%d", tt.program, tt.expected, tt.distance, prog, dist)
 			}
 		})

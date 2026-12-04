@@ -3,6 +3,8 @@ package main
 import (
 	"fmt"
 	"os"
+	"slices"
+	"strings"
 )
 
 func main() {
@@ -14,6 +16,9 @@ func main() {
 
 	dist := CalculateDistance(data, sharedWaypoints)
 	fmt.Printf("Total distance is %d\n", dist)
+
+	_, dist = RearrangeProgram(data, sharedWaypoints)
+	fmt.Printf("Rearranged distance is %d\n", dist)
 }
 
 func CalculateDistance(program []byte, waypoints string) int {
@@ -56,6 +61,21 @@ func DistanceToNextWaypoint(waypoint byte, position int, waypoints string) int {
 	}
 }
 
+// RearrangeProgram reorders the program to make the robot travel the longest distance.
+// The robot starts on waypoints[0], so it first visits that waypoint again (a full lap),
+// then moves backwards through the waypoint cycle, each step being almost a full lap.
 func RearrangeProgram(program []byte, waypoints string) ([]byte, int) {
-	return program, -1
+	rank := func(b byte) int {
+		i := strings.IndexByte(waypoints, b)
+		if i == 0 {
+			return len(waypoints)
+		}
+		return i
+	}
+
+	rearranged := slices.Clone(program)
+	slices.SortFunc(rearranged, func(a, b byte) int {
+		return rank(b) - rank(a)
+	})
+	return rearranged, CalculateDistance(rearranged, waypoints)
 }
