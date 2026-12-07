@@ -40,11 +40,17 @@ func loadForrest(data string) [][]bool {
 
 func countSquares(forrest [][]bool) int {
 	total := 0
+	// Start at the topmost corner, choosing the left one if two share a row.
 	for i := range forrest {
-		for j := range forrest[i] {
-			for size := 1; size < len(forrest); size++ {
-				if isSquare(forrest, i, j, size) {
-					total++
+		for j, hasTree := range forrest[i] {
+			if !hasTree {
+				continue
+			}
+			for size := 1; i+size < len(forrest); size++ {
+				for rotation := 0; rotation <= j && i+size+rotation < len(forrest); rotation++ {
+					if isSquare(forrest, i, j, size, rotation) {
+						total++
+					}
 				}
 			}
 		}
@@ -52,12 +58,23 @@ func countSquares(forrest [][]bool) int {
 	return total
 }
 
-func isSquare(forrest [][]bool, i, j, size int) bool {
-	if (i+size) >= len(forrest) || (j+size) >= len(forrest) {
+func isSquare(forrest [][]bool, row, col, size, rotation int) bool {
+	if size <= 0 || rotation < 0 {
 		return false
 	}
-	if !forrest[i][j] || !forrest[i+size][j] || !forrest[i+size][j+size] || !forrest[i][j+size] {
-		return false
+
+	// Rotating the first side (down, right) by 90 degrees gives (right, -down).
+	corners := [4][2]int{
+		{row, col},
+		{row + rotation, col + size},
+		{row + size, col - rotation},
+		{row + rotation + size, col + size - rotation},
+	}
+	for _, corner := range corners {
+		r, c := corner[0], corner[1]
+		if r < 0 || r >= len(forrest) || c < 0 || c >= len(forrest[r]) || !forrest[r][c] {
+			return false
+		}
 	}
 	return true
 }

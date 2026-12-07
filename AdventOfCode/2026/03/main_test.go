@@ -63,7 +63,7 @@ func TestCountSquares(t *testing.T) {
 #.#.#
 .....
 #.#.#`,
-			want: 5,
+			want: 6,
 		},
 		{
 			name: "all trees",
@@ -72,7 +72,67 @@ func TestCountSquares(t *testing.T) {
 #####
 #####
 #####`,
-			want: 30,
+			want: 50,
+		},
+		{
+			name: "rotated square with a one-cell offset",
+			input: `.#...
+....#
+.....
+#....
+...#.`,
+			want: 1,
+		},
+		{
+			name: "square rotated 45 degrees",
+			input: `..#..
+.....
+#...#
+.....
+..#..`,
+			want: 1,
+		},
+		{
+			name: "rotated square with a two-cell offset",
+			input: `....#..
+.......
+#......
+.......
+......#
+.......
+..#....`,
+			want: 1,
+		},
+		{
+			name: "six squares with rotations",
+			input: `..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..`,
+			want: 6,
+		},
+		{
+			name: "five squares with rotations",
+			input: `#.###
+.##.#
+##.##
+.#.#.
+.##.#`,
+			want: 5,
+		},
+		{
+			name: "all trees in a seven-by-seven grid with rotations",
+			input: `#######
+#######
+#######
+#######
+#######
+#######
+#######`,
+			want: 196,
 		},
 	}
 
